@@ -9,7 +9,7 @@ from .base import new_secret, validate_reveal, secret_ready
 
 
 @app.route('/api/new', methods=['POST'])
-@auth_required()
+@auth_required
 def api_new() -> tuple[Response, int]:
     """
     API endpoint /api/new
@@ -70,7 +70,7 @@ def api_reveal() -> tuple[Response, int]:
 
 
 @app.route('/api/request', methods=['POST'])
-@auth_required(temp=True)
+@auth_required
 def api_request() -> tuple[Response, int]:
     """
     API endpoint /api/request

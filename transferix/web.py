@@ -32,7 +32,7 @@ def inject_globals():
 
 
 @app.route('/')
-@auth_required()
+@auth_required
 def form_plain() -> tuple[str, int]:
     return render_template(
         'form.html',
@@ -54,7 +54,7 @@ def form_plain_request(sid: str | None = None, key: str | None = None) -> tuple[
 
 
 @app.route('/file')
-@auth_required()
+@auth_required
 def form_file() -> str | tuple[str, int]:
     return render_template(
         'form.html',
@@ -78,7 +78,7 @@ def form_file_request(sid: str | None = None, key: str | None = None) -> str | t
 
 
 @app.route('/request')
-@auth_required(temp=True)
+@auth_required
 def request_secret() -> Any:
     sid = generate_sid(is_request=True)
     key = get_key_from_bytes(generate_key())
@@ -112,14 +112,15 @@ def new() -> str | tuple[str, int] | Any:
     sid = request.form.get('sid')
     key = request.form.get('key')
 
+    if not (sid and key) and not get_login_info().logged_in:
+        raise TransferixException('unauthenticated', 401)
+
     sid_url = new_secret(data=request.form.get('data'), sid=sid, key=key)
     if sid:
         return render_template(
             'message.html',
-            msg={'head': 'rid secret stored', 'content': 'rid secret stored desc'},
+            msg={'head': 'request secret stored', 'content': 'request secret stored desc'},
         ), 201
-    elif not get_login_info():
-        raise TransferixException('unauthenticated', 401)
     return render_template('share.html', sid_url=sid_url, qrcode_html=qrcode_html), 201
 
 
