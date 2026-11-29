@@ -65,7 +65,7 @@ setting `$TRANSFERIX_AUTH_METHOD` to one on the following values.
 
 ### `remote-user`
 
-This method relies on the `HTTP_REMOTE_USER` header, which should
+This method relies on the `Remote-User` header, which should
 be set by authenticating via a reverse proxy. Do not use this method,
 if the application is accessible directly!
 
