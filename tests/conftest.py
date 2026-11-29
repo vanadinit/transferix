@@ -9,6 +9,7 @@ _TMP = Path(tempfile.mkdtemp(prefix='transferix-test-'))
 os.environ['TRANSFERIX_DATA'] = str(_TMP)
 os.environ['TRANSFERIX_ENABLE_API'] = '1'
 os.environ['TRANSFERIX_MAX_FILE_SIZE'] = '1000000'
+os.environ['TRANSFERIX_SECRET_KEY'] = 'testtesttesttest'
 
 from transferix import app as flask_app  # noqa: E402
 
@@ -34,14 +35,23 @@ def clean_data():
 
 
 @pytest.fixture()
-def client():
+def client_simple():
     flask_app.config['TESTING'] = True
     with flask_app.test_client() as c:
         yield c
 
 
 @pytest.fixture()
-def client_auth():
+def client_unauth(monkeypatch):
+    monkeypatch.setenv('TRANSFERIX_AUTH_METHOD', 'remote-user')
+    monkeypatch.setattr('transferix.auth.AUTH_METHOD', 'remote-user')
+    flask_app.config['TESTING'] = True
+    with flask_app.test_client() as c:
+        yield c
+
+
+@pytest.fixture()
+def client_remote_auth():
     flask_app.config['TESTING'] = True
     with flask_app.test_client() as c:
         c.environ_base['HTTP_REMOTE_USER'] = 'testuser'

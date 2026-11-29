@@ -1,4 +1,4 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from functools import wraps
 from os import getenv
 from typing import Callable
@@ -47,20 +47,16 @@ class OIDCLoginInfo(LoginInfo):
 
 
 def get_login_info() -> LoginInfo:
-    match AUTH_METHOD:
+    auth_method = getenv('TRANSFERIX_AUTH_METHOD', None)
+    match auth_method:
         case 'oidc':
             return OIDCLoginInfo()
-        case 'remote_user':
+        case 'remote_user' | 'remote-user':
             return HeaderLoginInfo()
         case None:
             return LoginInfo(logged_in=True, user='anonymous')
         case _:
             raise Exception('Unknown authentication method')
-
-
-def request_toggle() -> bool:
-    login_info = get_login_info()
-    return bool(AUTH_METHOD and login_info and login_info.is_privileged)
 
 
 def auth_required(func: Callable) -> Callable:
