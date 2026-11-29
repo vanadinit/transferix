@@ -52,6 +52,9 @@ def api_reveal() -> tuple[Response, int]:
       token: token (optional, required if coming from a request)
     :return:
     """
+    if not request.is_json:
+        raise TransferixException(msg='No valid JSON request.', status_code=400)
+
     sid = request.json.get('sid')
     key = request.json.get('key')
     token = request.json.get('token')
@@ -108,6 +111,9 @@ def api_request_ready() -> tuple[Response, int]:
       token: token (required)
     :return:
     """
+    if not request.is_json:
+        raise TransferixException(msg='No valid JSON request.', status_code=400)
+
     sid = request.json.get('sid')
     token = request.json.get('token')
 

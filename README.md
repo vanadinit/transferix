@@ -58,6 +58,23 @@ never been retrieved or consumed. You might want to install a cron job on your
 system to remove old directories in `$TRANSFERIX_DATA` (including those in
 `$TRANSFERIX_DATA/request_infos`) based on their mtime.
 
+## Authentication
+
+You can activate authentication for creating secrets and secret requests by
+setting `$TRANSFERIX_AUTH_METHOD` to one on the following values.
+
+### `remote-user`
+
+This method relies on the `HTTP_REMOTE_USER` header, which should
+be set by authenticating via a reverse proxy. Do not use this method,
+if the application is accessible directly!
+
+### `oidc`
+
+For this authentication method you need to set `$TRANSFERIX_OIDC_CLIENT_SECRETS`
+to the path of your client_secrets.json as described in
+[flask-oidc](https://flask-oidc.readthedocs.io/en/latest/#registration)
+package.
 
 ## How it works
 
@@ -70,7 +87,7 @@ $TRANSFERIX_DATA/
 │   └── filename           original file name (only for file uploads)
 └── request_infos/
     └── <sid>/
-        └── token          "<sid>|<key>" once the sender submitted
+        └── token          token for requests
 ```
 
 The encryption key is **never stored** – it exists only in the link that is

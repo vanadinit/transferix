@@ -1,4 +1,5 @@
 from os import rename
+from pathlib import Path
 from shutil import rmtree
 from subprocess import run
 
@@ -77,4 +78,4 @@ def store(sid: str, secret_bytes: bytes, key_bytes: bytes, filename: str | None)
 
     if filename is not None:
         with open(DATA / sid / 'filename', 'w') as fp:
-            fp.write(filename)
+            fp.write(Path(filename).name)

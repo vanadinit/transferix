@@ -51,7 +51,9 @@ def client_unauth(monkeypatch):
 
 
 @pytest.fixture()
-def client_remote_auth():
+def client_remote_auth(monkeypatch):
+    monkeypatch.setenv('TRANSFERIX_AUTH_METHOD', 'remote-user')
+    monkeypatch.setattr('transferix.auth.AUTH_METHOD', 'remote-user')
     flask_app.config['TESTING'] = True
     with flask_app.test_client() as c:
         c.environ_base['HTTP_REMOTE_USER'] = 'testuser'
