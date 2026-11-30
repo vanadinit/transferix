@@ -1,0 +1,19 @@
+---
+- name: Reload systemd
+  ansible.builtin.systemd:
+    daemon_reload: true
+
+- name: Reinstall transferix
+  ansible.builtin.pip:
+    chdir: "{{ transferix_install_path }}/src"
+    virtualenv: "{{ transferix_install_path }}/venv"
+    virtualenv_command: /usr/bin/python3 -m venv
+    name:
+      - ".{{ '[' ~ (transferix_pip_extras | join(',')) ~ ']' if transferix_pip_extras else '' }}"
+      - gunicorn
+  notify: Restart transferix
+
+- name: Restart transferix
+  ansible.builtin.systemd:
+    name: transferix.service
+    state: restarted

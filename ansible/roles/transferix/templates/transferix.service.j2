@@ -1,0 +1,26 @@
+[Unit]
+Description=transferix secret sharing
+After=network.target
+
+[Service]
+Type=simple
+User={{ transferix_user }}
+Group={{ transferix_group }}
+WorkingDirectory={{ transferix_install_path }}/src
+EnvironmentFile={{ transferix_install_path }}/transferix.env
+ExecStart={{ transferix_install_path }}/venv/bin/gunicorn \
+    --workers {{ transferix_workers }} \
+    --bind 127.0.0.1:{{ transferix_port }} \
+    transferix:app
+Restart=on-failure
+RestartSec=5
+
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateDevices=true
+ReadWritePaths={{ transferix_data_path }}
+
+[Install]
+WantedBy=multi-user.target
