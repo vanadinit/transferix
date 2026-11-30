@@ -1,0 +1,25 @@
+transferix_repo: https://github.com/vanadinit/transferix.git
+transferix_version: main
+transferix_install_path: /opt/transferix
+transferix_data_path: /var/opt/transferix
+
+transferix_user: transferix
+transferix_group: transferix
+transferix_port: 8000
+transferix_workers: 1
+
+transferix_css: ~
+transferix_logo: ~
+transferix_logo_dark: ~
+transferix_label: ~
+transferix_max_file_size: ~
+transferix_retention_days: 7
+transferix_enable_qr: false
+transferix_enable_api: false
+transferix_auth_method: ~     # 'remote-user' | 'oidc'
+transferix_oidc_client_secrets: ~
+transferix_pip_extras: >-
+  {{
+    (['qr'] if transferix_enable_qr else [])
+    + (['auth-oidc'] if transferix_auth_method == 'oidc' else [])
+  }}

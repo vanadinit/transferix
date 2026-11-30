@@ -1,0 +1,122 @@
+---
+- name: Create install directory
+  ansible.builtin.file:
+    state: directory
+    path: "{{ transferix_install_path }}"
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Checkout transferix via git
+  ansible.builtin.git:
+    repo: "{{ transferix_repo }}"
+    dest: "{{ transferix_install_path }}/src"
+    version: "{{ transferix_version }}"
+  notify: Reinstall transferix
+
+- name: Prepare virtual environment and install transferix
+  ansible.builtin.pip:
+    chdir: "{{ transferix_install_path }}/src"
+    virtualenv: "{{ transferix_install_path }}/venv"
+    virtualenv_command: /usr/bin/python3 -m venv
+    name:
+      - ".{{ '[' ~ (transferix_pip_extras | join(',')) ~ ']' if transferix_pip_extras else '' }}"
+      - gunicorn
+  notify: Restart transferix
+
+- name: Generate secret key
+  ansible.builtin.copy:
+    content: "{{ lookup('password', '/dev/null length=48 chars=hexdigits') }}\n"
+    dest: "{{ transferix_install_path }}/secret_key"
+    owner: root
+    group: root
+    mode: "0600"
+    force: false
+  notify: Restart transferix
+
+- name: Create environment file
+  ansible.builtin.template:
+    src: "transferix.env.j2"
+    dest: "{{ transferix_install_path }}/transferix.env"
+    owner: root
+    group: root
+    mode: "0600"
+  notify: Restart transferix
+
+- name: Create system group
+  ansible.builtin.group:
+    name: "{{ transferix_group }}"
+    system: true
+
+- name: Create system user
+  ansible.builtin.user:
+    name: "{{ transferix_user }}"
+    group: "{{ transferix_group }}"
+    system: true
+    home: "{{ transferix_data_path }}"
+    shell: /usr/sbin/nologin
+    create_home: false
+
+- name: Create data directory
+  ansible.builtin.file:
+    state: directory
+    path: "{{ transferix_data_path }}"
+    owner: "{{ transferix_user }}"
+    group: "{{ transferix_group }}"
+    mode: "0700"
+
+- name: Create service unit
+  ansible.builtin.template:
+    src: transferix.service.j2
+    dest: /etc/systemd/system/transferix.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - Reload systemd
+    - Restart transferix
+
+- name: Create cleanup unit
+  ansible.builtin.template:
+    src: transferix-cleanup.service.j2
+    dest: /etc/systemd/system/transferix-cleanup.service
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Create cleanup timer
+  ansible.builtin.template:
+    src: transferix-cleanup.timer
+    dest: /etc/systemd/system/transferix-cleanup.timer
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Enable and start units
+  ansible.builtin.systemd:
+    name: "{{ item }}"
+    enabled: true
+    state: started
+    daemon_reload: true
+  loop:
+    - transferix.service
+    - transferix-cleanup.timer
+
+- name: Create NGINX reverse proxy vhost
+  ansible.builtin.include_role:
+    name: geerlingguy.nginx
+    vars:
+      nginx_remove_default_vhost: true
+      nginx_vhosts:
+        - listen: "80"
+          server_name: "{{ transferix_server_name }}"
+          filename: "transferix.conf"
+          extra_parameters: |
+            client_max_body_size 12m;
+            location / {
+                proxy_pass http://127.0.0.1:{{ transferix_port }};
+                proxy_set_header Host $host;
+                proxy_set_header X-Forwarded-Proto $scheme;
+                proxy_set_header X-Forwarded-Host $host;
+                proxy_read_timeout 120s;
+            }
