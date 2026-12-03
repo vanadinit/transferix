@@ -1,14 +1,17 @@
+# Installation variables
 transferix_repo: https://github.com/vanadinit/transferix.git
 transferix_version: main
 transferix_fail2ban_enabled: true
 transferix_install_path: /opt/transferix
-transferix_data_path: /var/opt/transferix
 
+# Variables for the service / gunicorn
 transferix_user: transferix
 transferix_group: transferix
 transferix_port: 8000
 transferix_workers: 1
 
+# Variables for the application itself
+transferix_data_path: /var/opt/transferix
 transferix_css: ~
 transferix_logo: ~
 transferix_logo_dark: ~
