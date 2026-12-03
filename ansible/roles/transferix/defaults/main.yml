@@ -2,6 +2,7 @@
 transferix_repo: https://github.com/vanadinit/transferix.git
 transferix_version: main
 transferix_fail2ban_enabled: true
+transferix_fail2ban_ignoreips: ~
 transferix_install_path: /opt/transferix
 
 # Variables for the service / gunicorn
