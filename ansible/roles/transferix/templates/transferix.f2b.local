@@ -1,0 +1,23 @@
+# /etc/fail2ban/jail.d/transferix.local
+[DEFAULT]
+bantime            = 10m
+bantime.increment  = true
+bantime.factor     = 2
+bantime.maxtime    = 4w
+findtime           = 10m
+maxretry           = 5
+
+[transferix-error]
+enabled  = true
+port     = http,https
+filter   = transferix-error
+logpath  = /var/log/nginx/transferix.error.log
+maxretry = 3
+
+[transferix-access]
+enabled  = true
+port     = http,https
+filter   = transferix-access
+logpath  = /var/log/nginx/transferix.access.log
+maxretry = 8
+findtime = 5m

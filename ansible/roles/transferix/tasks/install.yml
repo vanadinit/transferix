@@ -1,0 +1,30 @@
+---
+- name: Create install directory
+  ansible.builtin.file:
+    state: directory
+    path: "{{ transferix_install_path }}"
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Checkout transferix via git
+  ansible.builtin.git:
+    repo: "{{ transferix_repo }}"
+    dest: "{{ transferix_install_path }}/src"
+    version: "{{ transferix_version }}"
+  notify: Restart transferix
+
+- name: Prepare virtual environment and install transferix
+  ansible.builtin.pip:
+    chdir: "{{ transferix_install_path }}/src"
+    virtualenv: "{{ transferix_install_path }}/venv"
+    virtualenv_command: /usr/bin/python3 -m venv
+    editable: true
+    name: ".{{ '[' ~ (transferix_pip_extras | join(',')) ~ ']' if transferix_pip_extras else '' }}"
+  notify: Restart transferix
+
+- name: Install gunicorn
+  ansible.builtin.pip:
+    virtualenv: "{{ transferix_install_path }}/venv"
+    virtualenv_command: /usr/bin/python3 -m venv
+    name: gunicorn
