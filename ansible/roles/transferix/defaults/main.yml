@@ -16,9 +16,11 @@ transferix_max_file_size: ~
 transferix_retention_days: 7
 transferix_enable_qr: false
 transferix_enable_api: false
-transferix_auth_method: ~     # 'remote-user' | 'oidc'
+transferix_auth_method: ~     # 'remote-user' | 'oidc' | ~ (no authentication)
 transferix_oidc_client_secrets: ~
-transferix_pip_extras: >-
+
+# Generated from other variables
+transferix_pip_extras: >- 
   {{
     (['qr'] if transferix_enable_qr else [])
     + (['auth-oidc'] if transferix_auth_method == 'oidc' else [])

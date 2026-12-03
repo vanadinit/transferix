@@ -1,5 +1,19 @@
 limit_req_zone $binary_remote_addr zone=transferix:10m rate=1r/s;
 
+map $uri $transferix_uri {
+
+    ~^/get/(?<sid>[^/]+)/[^/]+/?$          "/get/$sid/<masked key>";
+    ~^/get/(?<sid>[^/]+)/[^/]+/[^/]+/?$    "/get/$sid/<masked key>/<masked token>";
+    ~^/r/(?<sid>[^/]+)/[^/]+/?$            "/r/$sid/<masked key>";
+    ~^/file/(?<sid>[^/]+)/[^/]+/?$         "/file/$sid/<masked key>";
+    default                        $uri;
+}
+
+log_format transferix '$remote_addr [$time_local] '
+                      '"$request_method $transferix_uri $server_protocol" '
+                      '$status $body_bytes_sent '
+                      'rt=$request_time ua="$http_user_agent"';
+
 server {
     listen 80;
     listen [::]:80;
@@ -9,7 +23,7 @@ server {
     limit_conn transferix_conn 10;
     limit_req_status 429;
 
-    access_log /var/log/nginx/{{ transferix_server_name }}.access.log combined;
+    access_log /var/log/nginx/{{ transferix_server_name }}.access.log transferix;
     error_log  /var/log/nginx/{{ transferix_server_name }}.error.log;
 
     limit_req zone=transferix burst=10 nodelay;
