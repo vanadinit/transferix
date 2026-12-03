@@ -19,7 +19,7 @@
     mode: "0644"
 
 - name: Create cleanup timer
-  ansible.builtin.template:
+  ansible.builtin.copy:
     src: transferix-cleanup.timer
     dest: /etc/systemd/system/transferix-cleanup.timer
     owner: root

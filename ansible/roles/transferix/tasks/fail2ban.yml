@@ -6,7 +6,7 @@
   when: transferix_fail2ban_enabled | bool
 
 - name: Create fail2ban filters
-  ansible.builtin.template:
+  ansible.builtin.copy:
     src: "transferix.f2b.{{ item }}.conf"
     dest: "/etc/fail2ban/filter.d/transferix-{{ item }}.conf"
     owner: root
@@ -19,7 +19,7 @@
   when: transferix_fail2ban_enabled | bool
 
 - name: Create fail2ban jail
-  ansible.builtin.template:
+  ansible.builtin.copy:
     src: transferix.f2b.local
     dest: /etc/fail2ban/jail.d/transferix.local
     owner: root
