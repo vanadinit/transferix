@@ -15,8 +15,16 @@ log_format transferix '$remote_addr [$time_local] '
                       'rt=$request_time ua="$http_user_agent"';
 
 server {
+    {% if transferix_tls_cert and transferix_tls_key %}
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    ssl_certificate     {{ transferix_tls_cert }};
+    ssl_certificate_key {{ transferix_tls_key }};
+    ssl_protocols TLSv1.2 TLSv1.3;
+{% else %}
     listen 80;
     listen [::]:80;
+{% endif %}
     server_name {{ transferix_server_name }};
 
     client_max_body_size 10m;
