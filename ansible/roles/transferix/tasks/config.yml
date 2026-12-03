@@ -1,0 +1,41 @@
+---
+- name: Generate secret key
+  ansible.builtin.copy:
+    content: "{{ lookup('password', '/dev/null length=48 chars=hexdigits') }}\n"
+    dest: "{{ transferix_install_path }}/secret_key"
+    owner: root
+    group: root
+    mode: "0600"
+    force: false
+  notify: Restart transferix
+
+- name: Create environment file
+  ansible.builtin.template:
+    src: "transferix.env.j2"
+    dest: "{{ transferix_install_path }}/transferix.env"
+    owner: root
+    group: root
+    mode: "0600"
+  notify: Restart transferix
+
+- name: Create system group
+  ansible.builtin.group:
+    name: "{{ transferix_group }}"
+    system: true
+
+- name: Create system user
+  ansible.builtin.user:
+    name: "{{ transferix_user }}"
+    group: "{{ transferix_group }}"
+    system: true
+    home: "{{ transferix_data_path }}"
+    shell: /usr/sbin/nologin
+    create_home: false
+
+- name: Create data directory
+  ansible.builtin.file:
+    state: directory
+    path: "{{ transferix_data_path }}"
+    owner: "{{ transferix_user }}"
+    group: "{{ transferix_group }}"
+    mode: "0700"

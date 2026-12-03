@@ -23,8 +23,8 @@ server {
     limit_conn transferix_conn 10;
     limit_req_status 429;
 
-    access_log /var/log/nginx/{{ transferix_server_name }}.access.log transferix;
-    error_log  /var/log/nginx/{{ transferix_server_name }}.error.log;
+    access_log /var/log/nginx/transferix.access.log transferix;
+    error_log  /var/log/nginx/transferix.error.log;
 
     limit_req zone=transferix burst=10 nodelay;
     limit_req_status 429;

@@ -1,5 +1,6 @@
 transferix_repo: https://github.com/vanadinit/transferix.git
 transferix_version: main
+transferix_fail2ban_enabled: true
 transferix_install_path: /opt/transferix
 transferix_data_path: /var/opt/transferix
 
