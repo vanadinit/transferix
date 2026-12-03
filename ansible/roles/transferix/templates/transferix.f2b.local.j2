@@ -1,5 +1,6 @@
 # /etc/fail2ban/jail.d/transferix.local
 [DEFAULT]
+ignoreip = 127.0.0.1/8 ::1 {{ transferix_fail2ban_ignoreips }}
 bantime            = 10m
 bantime.increment  = true
 bantime.factor     = 2

@@ -2,7 +2,6 @@
 - name: Install fail2ban
   ansible.builtin.package:
     name: fail2ban
-    state: present
   when: transferix_fail2ban_enabled | bool
 
 - name: Create fail2ban filters
@@ -19,8 +18,8 @@
   when: transferix_fail2ban_enabled | bool
 
 - name: Create fail2ban jail
-  ansible.builtin.copy:
-    src: transferix.f2b.local
+  ansible.builtin.template:
+    src: transferix.f2b.local.j2
     dest: /etc/fail2ban/jail.d/transferix.local
     owner: root
     group: root

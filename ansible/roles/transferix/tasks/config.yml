@@ -9,6 +9,12 @@
     force: false
   notify: Restart transferix
 
+- name: Read secret key
+  ansible.builtin.slurp:
+    src: "{{ transferix_install_path }}/secret_key"
+  register: transferix_secret_key_raw
+  no_log: true
+
 - name: Create environment file
   ansible.builtin.template:
     src: "transferix.env.j2"
@@ -16,7 +22,10 @@
     owner: root
     group: root
     mode: "0600"
+  no_log: true
   notify: Restart transferix
+  vars:
+    transferix_secret_key: "{{ transferix_secret_key_raw.content | b64decode | trim }}"
 
 - name: Create system group
   ansible.builtin.group:
