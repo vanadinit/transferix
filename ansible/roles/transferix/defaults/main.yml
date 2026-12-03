@@ -1,9 +1,12 @@
 # Installation variables
 transferix_repo: https://github.com/vanadinit/transferix.git
 transferix_version: main
+transferix_install_path: /opt/transferix
 transferix_fail2ban_enabled: true
 transferix_fail2ban_ignoreips: ~
-transferix_install_path: /opt/transferix
+transferix_tls_cert: ~        # cert path for nginx
+transferix_tls_key: ~         # key path for nginx
+transferix_tls_snakeoil: false
 
 # Variables for the service / gunicorn
 transferix_user: transferix

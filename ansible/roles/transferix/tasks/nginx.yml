@@ -3,6 +3,17 @@
   ansible.builtin.package:
     name: nginx
 
+- name: Install ssl-cert for snakeoil certificate
+  ansible.builtin.package:
+    name: ssl-cert
+  when: transferix_tls_snakeoil | bool
+
+- name: Use snakeoil certificate
+  ansible.builtin.set_fact:
+    transferix_tls_cert: /etc/ssl/certs/ssl-cert-snakeoil.pem
+    transferix_tls_key: /etc/ssl/private/ssl-cert-snakeoil.key
+  when: transferix_tls_snakeoil | bool
+
 - name: Create vhost
   ansible.builtin.template:
     src: transferix.nginx.conf.j2
