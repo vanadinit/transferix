@@ -1,4 +1,11 @@
 ---
+- name: Install python packages
+  ansible.builtin.package:
+    name:
+    - python3-venv
+    - python3-pip
+    - python3-packaging
+
 - name: Create install directory
   ansible.builtin.file:
     state: directory
