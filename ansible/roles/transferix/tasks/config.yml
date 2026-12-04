@@ -1,6 +1,9 @@
 ---
 - name: Generate secret key
   ansible.builtin.copy:
+    # This is a workaround for generating a random secret, as follows:
+    #  Because /dev/null is always empty => every time a new password is generated.
+    #  To not overwrite an existing secret => force must be false.
     content: "{{ lookup('password', '/dev/null length=48 chars=hexdigits') }}\n"
     dest: "{{ transferix_install_path }}/secret_key"
     owner: root

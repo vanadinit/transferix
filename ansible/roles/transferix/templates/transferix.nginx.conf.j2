@@ -45,4 +45,14 @@ server {
         proxy_set_header X-Forwarded-Host $host;
         proxy_request_buffering on;
     }
+
+    location = /favicon.ico {
+{% if transferix_favicon %}
+        return 302 {{ transferix_favicon }};
+{% else %}
+        access_log off;
+        log_not_found off;
+        return 204;
+{% endif %}
+    }
 }

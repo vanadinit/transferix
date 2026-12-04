@@ -16,6 +16,7 @@ transferix_workers: 1
 
 # Variables for the application itself
 transferix_data_path: /var/opt/transferix
+transferix_favicon: ~
 transferix_css: ~
 transferix_logo: ~
 transferix_logo_dark: ~
