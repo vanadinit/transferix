@@ -107,3 +107,10 @@ hr {
     border-top: 1px solid var(--line-color);
     margin: 2em 0;
 }
+
+#qrcode {
+    width: fit-content;
+    background-color: #FFFFFF;
+    padding: 0;
+    border-radius: .5rem;
+}

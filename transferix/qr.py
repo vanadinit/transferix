@@ -14,4 +14,5 @@ def qrcode_html(text: str) -> str:
         return ''
     qr = qrcode.QRCode(image_factory=SvgPathImage, box_size=15, border=4)
     qr.add_data(text)
-    return qr.make_image(fill_color="black", back_color="white").to_string().decode()
+    qr_img = qr.make_image(fill_color="black", back_color="white").to_string().decode()
+    return f'<div id="qrcode">{qr_img}</div>'
