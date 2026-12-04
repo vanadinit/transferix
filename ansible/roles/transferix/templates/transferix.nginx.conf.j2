@@ -15,7 +15,7 @@ log_format transferix '$remote_addr [$time_local] '
                       'rt=$request_time ua="$http_user_agent"';
 
 server {
-    {% if transferix_tls_cert and transferix_tls_key %}
+{% if transferix_tls_cert and transferix_tls_key %}
     listen 443 ssl;
     listen [::]:443 ssl;
     ssl_certificate     {{ transferix_tls_cert }};
