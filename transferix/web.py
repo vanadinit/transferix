@@ -20,12 +20,13 @@ app.jinja_env.filters['codes'] = codes
 
 @app.context_processor
 def inject_globals():
+    default_logo = getenv('TRANSFERIX_LOGO', url_for('static', filename='logo.png'))
     return {
         '_': _,
         'lang': get_lang(),
         'css_url': getenv('TRANSFERIX_CSS', url_for('static', filename='style.css')),
-        'logo_url': getenv('TRANSFERIX_LOGO', url_for('static', filename='logo.png')),
-        'logo_dark_url': getenv('TRANSFERIX_LOGO_DARK', url_for('static', filename='logo-darkmode.png')),
+        'logo_url': default_logo,
+        'logo_dark_url': getenv('TRANSFERIX_LOGO_DARK', default_logo),
         'logo_alt': getenv('TRANSFERIX_LABEL', 'my company'),
     }
 

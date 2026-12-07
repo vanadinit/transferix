@@ -38,7 +38,7 @@ Use the following environment variables:
 -   `$TRANSFERIX_LOGO`: URL to custom logo to use, defaults to
     `logo.png`.
 -   `$TRANSFERIX_LOGO_DARK`: URL to custom logo in dark mode to use,
-    defaults to `logo-darkmode.png`.
+    defaults to `$TRANSFERIX_LOGO`.
 -   `$TRANSFERIX_LABEL`: Custom alternative name for logo, defaults to
     `my company`.
 -   `$TRANSFERIX_MAX_FILE_SIZE`: Maximum allowed size (in bytes) for
