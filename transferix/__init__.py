@@ -7,7 +7,7 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 from .config import MAX_FILE_SIZE
 
 app = Flask(__name__)
-app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 app.config['MAX_CONTENT_LENGTH'] = MAX_FILE_SIZE
 app.config["SECRET_KEY"] = environ['TRANSFERIX_SECRET_KEY']
 
