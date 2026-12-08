@@ -30,9 +30,8 @@
 }
 
 * {
-    font-family: "Roboto","Helvetica Neue",sans-serif;
+    font-family: "Roboto", "Helvetica Neue", sans-serif;
     font-size: 1em;
-    color: var(--text-color);
 }
 
 html {
@@ -40,6 +39,18 @@ html {
     background-image: var(--bg-root-image);
     background-repeat: no-repeat;
     background-position: center top;
+    height: 100%;
+}
+
+body {
+    color: var(--text-color);
+    padding: 0 5em;
+    max-width: 1280px;
+    margin: 0 auto 4em;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
 }
 
 a:link, a:visited {
@@ -56,15 +67,15 @@ a.headerlink {
     border: none;
 }
 
-body {
-    padding: 0 5em;
-    max-width: 1280px;
-    margin: 0 auto 4em;
+em {
+    font-weight: bold;
 }
 
-#logo {
-    height: 180px;
-    margin: 10px 0 0 0;
+footer {
+    border-top: 1px solid var(--line-color);
+    margin: 4rem auto 2rem;
+    font-size: 0.85rem;
+    color: #555555;
 }
 
 h1 {
@@ -72,6 +83,12 @@ h1 {
     padding-top: 1em;
     font-weight: bold;
     border-top: 1px solid var(--line-color);
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--line-color);
+    margin: 2em 0;
 }
 
 input, textarea, .button {
@@ -94,18 +111,21 @@ input[type=text], input[type=file] {
     background-color: var(--bg-color-input);
 }
 
+main {
+    flex: 1;
+}
+
 textarea {
-    font-family: "Ubuntu Mono",monospace;
+    font-family: "Ubuntu Mono", monospace;
     width: 100%;
     min-height: 10em;
     line-height: 1.2em;
     background-color: var(--bg-color-input);
 }
 
-hr {
-    border: none;
-    border-top: 1px solid var(--line-color);
-    margin: 2em 0;
+#logo {
+    height: 180px;
+    margin: 10px 0 0 0;
 }
 
 #qrcode {

@@ -48,6 +48,11 @@ TRANS = {
         'empty secret': 'The secret is empty. Please insert the desired secret data.',
         'error': 'Error',
         'filename not printable': 'Non-printable characters in filename.',
+        'footer desc': 'This service is intended for the one-time transfer of confidential information,'
+                       ' such as passwords, API keys, or configuration files containing sensitive data.'
+                       ' Entered data is stored encrypted on the server and can [em]only[/em] be'
+                       ' retrieved [em]once[/em] using the key provided in the link.'
+                       ' The data is deleted immediately upon retrieval.',
         'go to receive': 'Receive the secret',
         'invalid key': 'Invalid key',
         'invalid parameters': 'Your request contains invalid parameters or parameter combinations.',
@@ -71,6 +76,7 @@ TRANS = {
         'share this': 'Share this link',
         'share this desc': 'Send this link to someone else. [em]It will '
                            'be valid for 7 days.[/em]',
+        'source code': 'Link to source code',
         'title': 'Share a secret',
         'unauthenticated': 'Authentication required.',
         'unknown error': 'Unknown error.',
@@ -116,6 +122,11 @@ TRANS = {
         'empty secret': 'Keine vertraulichen Daten erfasst. Bitte geben Sie die gewünschten vertraulichen Daten ein.',
         'error': 'Fehler',
         'filename not printable': 'Der Dateiname enthält ungültige Zeichen.',
+        'footer desc': 'Dieser Dienst ist zur einmaligen Übertragung von vertraulichen Informationen gedacht,'
+                       ' wie beispielsweise Passwörter, API-Schlüssel oder Konfigurationsdateien, die sensible'
+                       ' Daten enthalten. Eingegebene Daten sind auf dem Server verschlüsselt gespeichert und können'
+                       ' [em]nur[/em] mit dem im Link enthaltenen Schlüssel und [em]einmalig[/em] abgerufen werden.'
+                       ' Bei Abruf werden die Daten sofort gelöscht.',
         'go to receive': 'Vertrauliche Daten erhalten',
         'invalid key': 'Ungültiger Schlüssel',
         'invalid parameters': 'Ihre Anfrage enthält ungültige Parameter oder Parameterkombinationen.',
@@ -141,6 +152,7 @@ TRANS = {
         'share this': 'Geben Sie diesen Link weiter',
         'share this desc': 'Geben Sie den folgenden Link weiter. [em]Er '
                            'ist nur für 7 Tage gültig.[/em]',
+        'source code': 'Link zum Quellcode',
         'title': 'Vertrauliche Daten weitergeben',
         'unauthenticated': 'Authentifizierung erforderlich.',
         'unknown error': 'Unbekannter Fehler.',
