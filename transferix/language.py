@@ -36,7 +36,7 @@ TRANS = {
                             'breach.',
         'already stored': 'The secret has already been stored.[p]'
                           'If you did not store it, but you are '
-                          'supposed to stored it, you should inform the '
+                          'supposed to store it, you should inform the '
                           'creator of the link about potential malicious '
                           'secret data.',
         'autoreload': 'Auto reload every 5s',
@@ -174,7 +174,7 @@ TRANS = {
         'welcome file max': 'Maximal erlaubte Größe',
         'writing file failed': 'Schreiben der Datei fehlgeschlagen.',
         'wrong key': 'Falscher Schlüssel. Daten wurden gelöscht.',
-        'wrong state': 'Ihre Anfrage befindet sich im falschem Status.',
+        'wrong state': 'Ihre Anfrage befindet sich im falschen Status.',
         'your secret': 'Untenstehend finden Sie die angefragten '
                        'vertraulichen Daten. Von nun an ist es nicht '
                        'mehr möglich, diesen Link zu verwenden. Sie '
