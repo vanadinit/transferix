@@ -1,13 +1,15 @@
 from base64 import b64encode, b64decode
-from os import rename, makedirs, mkdir
+from hashlib import sha512
+from os import rename, makedirs, mkdir, chmod
 from pathlib import Path
 from secrets import token_urlsafe, choice
+from time import time
 
 from nacl.secret import SecretBox
 from nacl.utils import random
 
-from .config import REQUEST_INFO, SID_LEN, DATA, SID_POOL, SID_RE
-from .exceptions import WriteFailure, ValidationError
+from .config import REQUEST_INFO, SID_LEN, DATA, SID_POOL, SID_RE, API_TOKEN_FILE
+from .exceptions import WriteFailure, ValidationError, TransferixException
 
 
 def _safe_write(directory: Path, filename: str, content: str):
@@ -76,4 +78,39 @@ def get_bytes_from_key(key: str) -> bytes:
 def generate_request_token(sid: str) -> str:
     token = token_urlsafe(32)
     _safe_write(directory=REQUEST_INFO / sid, filename='token', content=token)
+    return token
+
+
+def load_api_tokens() -> dict:
+    update = False
+    try:
+        with open(API_TOKEN_FILE, 'r') as fp:
+            saved_tokens = set(fp.readlines())
+    except FileNotFoundError:
+        raise TransferixException('unauthenticated', 401)
+
+    api_tokens = {}
+    for saved_token in saved_tokens:
+        token, name, expiry = saved_token.split(':')
+        if int(expiry) and int(expiry) > int(time()):
+            saved_tokens.remove(saved_token)
+            update = True
+        else:
+            api_tokens[token] = name
+
+    if update:
+        with open(API_TOKEN_FILE, 'w') as fp:
+            fp.write('\n'.join(saved_tokens))
+        chmod(API_TOKEN_FILE, 0o600)
+
+    return api_tokens
+
+
+def generate_api_token(name: str, valid_for: int = 0) -> str:
+    token = token_urlsafe(50)
+    token_hash = sha512(token.encode()).hexdigest()
+    expiry = time() + valid_for if valid_for else 0
+    with open(API_TOKEN_FILE, 'a') as fp:
+        fp.write(f'{token_hash}:{name}:{expiry}\n')
+    chmod(API_TOKEN_FILE, 0o600)
     return token

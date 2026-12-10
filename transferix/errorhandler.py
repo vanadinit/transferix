@@ -1,8 +1,8 @@
 from flask import jsonify, request, render_template
 from werkzeug.exceptions import HTTPException
 
-from . import app
 from .exceptions import TransferixException
+from .main import app
 
 
 def _error_response(msg: str, status_code: int):

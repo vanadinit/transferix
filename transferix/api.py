@@ -1,11 +1,11 @@
 from flask import jsonify, request, url_for, Response
 
-from . import app
 from .auth import auth_required
+from .base import new_secret, validate_reveal, secret_ready
 from .crypto import retrieve
 from .exceptions import TransferixException
 from .keys import generate_request_token, generate_sid, generate_key, get_key_from_bytes, validate_key
-from .base import new_secret, validate_reveal, secret_ready
+from .main import app
 
 
 @app.route('/api/new', methods=['POST'])

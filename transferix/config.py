@@ -6,6 +6,7 @@ from string import ascii_letters, digits
 
 DATA = Path(getenv('TRANSFERIX_DATA', '/tmp'))
 REQUEST_INFO = DATA / 'request_infos'
+API_TOKEN_FILE = DATA / 'api_tokens'
 MAX_FILE_SIZE = int(getenv('TRANSFERIX_MAX_FILE_SIZE', 10_000_000))
 
 SID_LEN = 8
