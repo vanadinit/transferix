@@ -7,7 +7,7 @@ from typing import Callable
 from flask import request, g
 
 from .exceptions import TransferixException
-from .keys import load_api_tokens
+from .keys import load_api_tokens, hash_token
 from .main import app
 
 AUTH_METHOD = getenv('TRANSFERIX_AUTH_METHOD', None)
@@ -40,7 +40,7 @@ class HeaderLoginInfo(LoginInfo):
 class TokenLoginInfo(LoginInfo):
     def __init__(self):
         header = request.headers.get('Authorization', '')
-        token_hash = sha512(header.removeprefix('Bearer ').strip().encode()).hexdigest()
+        token_hash = hash_token(header.removeprefix('Bearer ').strip())
         api_tokens = load_api_tokens()
         if token_hash in api_tokens.keys():
             super().__init__(logged_in=True, user=api_tokens[token_hash])

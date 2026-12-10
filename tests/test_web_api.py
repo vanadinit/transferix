@@ -16,11 +16,11 @@ def test_host_header_not_reflected(client_remote_auth):
     assert '<script>alert(1)' not in r.get_data(as_text=True)
 
 
-def test_share_and_reveal(client_remote_auth):
-    r = client_remote_auth.post('/api/new', json={'data': 'geheim'})
+def test_share_and_reveal(client_simple):
+    r = client_simple.post('/api/new', json={'data': 'geheim'})
     assert r.status_code == 201
     link = r.json['secret_link']
     path = urlsplit(link).path
     _, _, sid, key = path.split('/')
-    assert client_remote_auth.get(r.json['secret_link']).status_code == 200
-    assert client_remote_auth.post('/reveal', data={'sid': sid, 'key': key}).status_code == 200
+    assert client_simple.get(r.json['secret_link']).status_code == 200
+    assert client_simple.post('/reveal', data={'sid': sid, 'key': key}).status_code == 200

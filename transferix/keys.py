@@ -81,6 +81,10 @@ def generate_request_token(sid: str) -> str:
     return token
 
 
+def hash_token(token: str) -> str:
+    return sha512(token.encode()).hexdigest()
+
+
 def load_api_tokens() -> dict:
     update = False
     try:
@@ -92,7 +96,7 @@ def load_api_tokens() -> dict:
     api_tokens = {}
     for saved_token in saved_tokens:
         token, name, expiry = saved_token.split(':')
-        if int(expiry) and int(expiry) > int(time()):
+        if int(expiry) and int(time()) > int(expiry):
             saved_tokens.remove(saved_token)
             update = True
         else:
@@ -108,9 +112,8 @@ def load_api_tokens() -> dict:
 
 def generate_api_token(name: str, valid_for: int = 0) -> str:
     token = token_urlsafe(50)
-    token_hash = sha512(token.encode()).hexdigest()
     expiry = time() + valid_for if valid_for else 0
     with open(API_TOKEN_FILE, 'a') as fp:
-        fp.write(f'{token_hash}:{name}:{expiry}\n')
+        fp.write(f'{hash_token(token)}:{name}:{expiry}\n')
     chmod(API_TOKEN_FILE, 0o600)
     return token

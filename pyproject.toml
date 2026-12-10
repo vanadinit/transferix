@@ -18,6 +18,9 @@ tests = ["flake8", "pytest"]
 qr = ["qrcode"]
 auth-oidc = ['flask-oidc']
 
+[project.scripts]
+transferix_create_api_token = "transferix.cli:create_api_token"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
@@ -25,4 +28,4 @@ testpaths = ["tests"]
 packages = ["transferix"]
 
 [tool.setuptools.package-data]
-transferix = ["static/*"]
+transferix = ["static/*", "templates/*"]
