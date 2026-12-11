@@ -60,7 +60,7 @@
       set -a
       . /opt/transferix/transferix.env
       set +a
-      exec /opt/transferix/venv/bin/transferix_api_token "$@"
+      sudo -u {{ transferix_user }} /opt/transferix/venv/bin/transferix_api_token "$@"
     owner: root
     group: root
     mode: "0755"
