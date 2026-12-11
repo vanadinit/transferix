@@ -19,6 +19,7 @@
     repo: "{{ transferix_repo }}"
     dest: "{{ transferix_install_path }}/src"
     version: "{{ transferix_version }}"
+    force: true
   notify: Restart transferix
 
 - name: Prepare virtual environment and install transferix
