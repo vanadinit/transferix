@@ -1,4 +1,6 @@
+import json
 from base64 import b64encode, b64decode
+from datetime import datetime, timezone
 from hashlib import sha512
 from os import rename, makedirs, mkdir, chmod
 from pathlib import Path
@@ -85,11 +87,21 @@ def hash_token(token: str) -> str:
     return sha512(token.encode()).hexdigest()
 
 
+def _read_tokens() -> set:
+    with open(API_TOKEN_FILE, 'r') as fp:
+        return set(fp.readlines())
+
+
+def _write_tokens(tokens: set):
+    with open(API_TOKEN_FILE, 'w') as fp:
+        fp.write('\n'.join(tokens))
+    chmod(API_TOKEN_FILE, 0o600)
+
+
 def load_api_tokens() -> dict:
     update = False
     try:
-        with open(API_TOKEN_FILE, 'r') as fp:
-            saved_tokens = set(fp.readlines())
+        saved_tokens = _read_tokens()
     except FileNotFoundError:
         raise TransferixException('unauthenticated', 401)
 
@@ -103,9 +115,7 @@ def load_api_tokens() -> dict:
             api_tokens[token] = name
 
     if update:
-        with open(API_TOKEN_FILE, 'w') as fp:
-            fp.write('\n'.join(saved_tokens))
-        chmod(API_TOKEN_FILE, 0o600)
+        _write_tokens(saved_tokens)
 
     return api_tokens
 
@@ -114,6 +124,37 @@ def generate_api_token(name: str, valid_for: int = 0) -> str:
     token = token_urlsafe(50)
     expiry = time() + valid_for if valid_for else 0
     with open(API_TOKEN_FILE, 'a') as fp:
-        fp.write(f'{hash_token(token)}:{name}:{expiry}\n')
+        fp.write(f'{hash_token(token)}:{name}:{int(expiry)}\n')
     chmod(API_TOKEN_FILE, 0o600)
     return token
+
+
+def delete_api_token(name: str):
+    saved_tokens = _read_tokens()
+    api_tokens = {token for token in saved_tokens if token.split(':')[1] != name}
+    _write_tokens(api_tokens)
+
+
+def list_api_tokens(fmt: str | None = None) -> set:
+    saved_tokens = _read_tokens()
+    api_tokens = {}
+    for token in saved_tokens:
+        _, k, v = token.split(':')
+        api_tokens[k] = v.strip()
+
+    match fmt:
+        case 'json':
+            print(json.dumps(api_tokens))
+        case 'table':
+            name_len = max(len(n) for n in api_tokens.keys())
+            print(f'| {"Token ID":<{name_len}} | {"Expires":<20} |')
+            print('|-' + '-' * name_len + '-|-' + '-' * 20 + '-|')
+            for name, expiry in api_tokens.items():
+                if int(expiry):
+                    dt = datetime.fromtimestamp(int(expiry), tz=timezone.utc)
+                    exp = dt.strftime('%Y-%m-%d %H:%M UTC')
+                else:
+                    exp = '-'
+                print(f'| {name:<{name_len}} | {exp:<20} |')
+        case _:
+            raise Exception(f'invalid format: {fmt}')

@@ -68,6 +68,7 @@ setting `$TRANSFERIX_AUTH_METHOD` to one on the following values.
 This method relies on the `Remote-User` header, which should
 be set by authenticating via a reverse proxy. Do not use this method,
 if the application is accessible directly!
+API requests use the `token` method.
 
 ### `oidc`
 
@@ -75,6 +76,22 @@ For this authentication method you need to set `$TRANSFERIX_OIDC_CLIENT_SECRETS`
 to the path of your client_secrets.json as described in
 [flask-oidc](https://flask-oidc.readthedocs.io/en/latest/#registration)
 package.
+API requests use the `token` method.
+
+### `token`
+
+To authenticate via token use the `Authorization` header with `Bearer TOKEN` as value.
+Tokens are managed via the `transferix_api_token` command (create/delete). The tokens
+are hashed with sha512 and stored in `$TRANSFERIX_DATA/api_tokens`. You can also specify
+a validity time range for a token (in days).
+
+    transferix_api_token create mytoken --valid-for 90
+    
+    curl -X POST https://transferix.example/api/request \
+         -H 'Content-Type: application/json' \
+         -H "Authorization: Bearer <mytoken>"
+
+Note: If `remote-user` or `oidc` is configured, this method is used for api requests.
 
 ## How it works
 

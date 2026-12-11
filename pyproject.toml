@@ -19,7 +19,7 @@ qr = ["qrcode"]
 auth-oidc = ['flask-oidc']
 
 [project.scripts]
-transferix_create_api_token = "transferix.cli:create_api_token"
+transferix_api_token = "transferix.cli:api_token"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
