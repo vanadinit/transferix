@@ -1,10 +1,10 @@
-from os import getenv
+from os import getenv, environ
 from pathlib import Path
 from re import compile as re_compile
 from shutil import which
 from string import ascii_letters, digits
 
-DATA = Path(getenv('TRANSFERIX_DATA', '/tmp'))
+DATA = Path(environ['TRANSFERIX_DATA'])
 REQUEST_INFO = DATA / 'request_infos'
 API_TOKEN_FILE = DATA / 'api_tokens'
 MAX_FILE_SIZE = int(getenv('TRANSFERIX_MAX_FILE_SIZE', 10_000_000))

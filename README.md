@@ -32,7 +32,7 @@ Use the following environment variables:
 
 -   `$TRANSFERIX_DATA`: The directory where data will be stored. Must
     exist prior to running the program. Should be created by sysadmin
-    with correct permissions. Defaults to `/tmp` for quick tests.
+    with correct permissions.
 -   `$TRANSFERIX_CSS`: URL to custom CSS to use, defaults to
     `style.css`.
 -   `$TRANSFERIX_LOGO`: URL to custom logo to use, defaults to

@@ -6,7 +6,6 @@ from secrets import token_urlsafe
 from time import time
 
 from .config import API_TOKEN_FILE
-from .exceptions import TransferixException
 
 DELIMITER = '§'
 
@@ -16,8 +15,11 @@ def hash_token(token: str) -> str:
 
 
 def _read_tokens() -> set:
-    with open(API_TOKEN_FILE, 'r') as fp:
-        return set(fp.readlines())
+    try:
+        with open(API_TOKEN_FILE, 'r') as fp:
+            return set(fp.readlines())
+    except FileNotFoundError:
+        return set()
 
 
 def _write_tokens(tokens: set):
@@ -28,12 +30,9 @@ def _write_tokens(tokens: set):
 
 def load_api_tokens() -> dict:
     update = False
-    try:
-        saved_tokens = _read_tokens()
-    except FileNotFoundError:
-        raise TransferixException('unauthenticated', 401)
-
     api_tokens = {}
+
+    saved_tokens = _read_tokens()
     for saved_token in saved_tokens:
         token, name, expiry = saved_token.split(DELIMITER)
         if int(expiry) and int(time()) > int(expiry):
@@ -65,7 +64,7 @@ def delete_api_token(name: str):
     _write_tokens(api_tokens)
 
 
-def list_api_tokens(fmt: str | None = None) -> set:
+def list_api_tokens(fmt: str | None = None):
     saved_tokens = _read_tokens()
     api_tokens = {}
     for token in saved_tokens:
@@ -76,6 +75,9 @@ def list_api_tokens(fmt: str | None = None) -> set:
         case 'json':
             print(json.dumps(api_tokens))
         case 'table':
+            if not api_tokens:
+                print('No tokens found')
+                return
             name_len = max(len(n) for n in api_tokens.keys())
             print('-' + '─' * (name_len + 25) + '-')
             print(f'│ {"Token ID":<{name_len}} │ {"Expires":<20} │')
