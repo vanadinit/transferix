@@ -66,6 +66,8 @@ def get_login_info() -> LoginInfo:
             return TokenLoginInfo() if apicall else OIDCLoginInfo()
         case 'remote_user' | 'remote-user':
             return TokenLoginInfo() if apicall else HeaderLoginInfo()
+        case 'token':
+            return TokenLoginInfo()
         case None:
             return LoginInfo(logged_in=True, user='anonymous')
         case _:

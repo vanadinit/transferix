@@ -1,6 +1,7 @@
 import os
 import shutil
 import tempfile
+from hashlib import sha512
 from pathlib import Path
 
 import pytest
@@ -42,7 +43,7 @@ def client_simple():
 
 
 @pytest.fixture()
-def client_unauth(monkeypatch):
+def client_remote_unauth(monkeypatch):
     monkeypatch.setenv('TRANSFERIX_AUTH_METHOD', 'remote-user')
     monkeypatch.setattr('transferix.auth.AUTH_METHOD', 'remote-user')
     flask_app.config['TESTING'] = True
@@ -58,3 +59,19 @@ def client_remote_auth(monkeypatch):
     with flask_app.test_client() as c:
         c.environ_base['HTTP_REMOTE_USER'] = 'testuser'
         yield c
+
+
+@pytest.fixture()
+def api_tokens(monkeypatch):
+    tokens = {}
+    monkeypatch.setattr('transferix.auth.load_api_tokens', lambda: tokens)
+    return tokens
+
+
+@pytest.fixture()
+def bearer(api_tokens):
+    """Legt einen gültigen Token an und liefert den Klartext."""
+    token = 'test-token-abc'
+    digest = sha512(token.encode()).hexdigest()
+    api_tokens[digest] = 'testuser'
+    return token
