@@ -42,10 +42,10 @@ def load_api_tokens() -> dict:
             update = True
         else:
             api_tokens[token] = name
-            updated_tokens.add(token)
+            updated_tokens.add(saved_token)
 
     if update:
-        _write_tokens(saved_tokens)
+        _write_tokens(updated_tokens)
 
     return api_tokens
 
