@@ -1,7 +1,7 @@
 import json
 from datetime import datetime, timezone
 from hashlib import sha512
-from os import chmod
+from os import chmod, replace
 from secrets import token_urlsafe
 from time import time
 
@@ -23,9 +23,11 @@ def _read_tokens() -> set:
 
 
 def _write_tokens(tokens: set):
-    with open(API_TOKEN_FILE, 'w') as fp:
-        fp.write('\n'.join(tokens) + '\n')
-    chmod(API_TOKEN_FILE, 0o600)
+    tmp = API_TOKEN_FILE.with_suffix('.tmp')
+    with open(tmp, 'w') as fp:
+        fp.write('\n'.join(sorted(tokens)) + '\n')
+    chmod(tmp, 0o600)
+    replace(tmp, API_TOKEN_FILE)
 
 
 def load_api_tokens() -> dict:
