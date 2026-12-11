@@ -52,6 +52,15 @@
     group: "{{ transferix_group }}"
     mode: "0700"
 
+- name: Add token file
+  ansible.builtin.copy:
+    dest: "{{ transferix_data_path }}/api_tokens"
+    content: ""
+    force: false
+    owner: transferix
+    group: transferix
+    mode: "0600"
+
 - name: Link transferix_api_token CLI
   ansible.builtin.copy:
     dest: /usr/local/bin/transferix_api_token
@@ -60,7 +69,7 @@
       set -a
       . /opt/transferix/transferix.env
       set +a
-      sudo -u {{ transferix_user }} /opt/transferix/venv/bin/transferix_api_token "$@"
+      exec /opt/transferix/venv/bin/transferix_api_token "$@"
     owner: root
     group: root
     mode: "0755"
