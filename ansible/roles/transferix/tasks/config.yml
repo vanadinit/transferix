@@ -54,7 +54,7 @@
 
 - name: Link transferix_api_token CLI
   ansible.builtin.copy:
-    path: /usr/local/bin/transferix_api_token
+    dest: /usr/local/bin/transferix_api_token
     content: |
       #!/bin/bash
       set -a
