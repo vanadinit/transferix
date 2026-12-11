@@ -1,6 +1,6 @@
 import pytest
 from transferix.crypto import store, retrieve
-from transferix.keys import generate_sid, generate_key, get_key_from_bytes, validate_key, validate_sid
+from transferix.keys import generate_sid, generate_key, get_key_from_bytes
 from transferix.exceptions import TransferixException
 
 

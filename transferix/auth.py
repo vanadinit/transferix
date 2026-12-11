@@ -1,13 +1,12 @@
 from dataclasses import dataclass
 from functools import wraps
-from hashlib import sha512
 from os import getenv
 from typing import Callable
 
 from flask import request, g
 
-from .exceptions import TransferixException
 from .api_tokens import hash_token, load_api_tokens
+from .exceptions import TransferixException
 from .main import app
 
 AUTH_METHOD = getenv('TRANSFERIX_AUTH_METHOD', None)

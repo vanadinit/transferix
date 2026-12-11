@@ -140,8 +140,9 @@ TRANS = {
                      'durchführen.',
         'or': 'oder',
         'request': 'Vertrauliche Daten anfordern',
-        'request desc': 'Geben Sie den untenstehenden Request-Link (7 Tage gültig) an die Person weiter, '
-                        'von der sie vertrauliche Daten erhalten möchten. Drücken Sie danach auf "Vertrauliche Daten erhalten".',
+        'request desc': 'Geben Sie den untenstehenden Request-Link (7 Tage gültig) an die Person weiter,'
+                        ' von der sie vertrauliche Daten erhalten möchten.'
+                        ' Drücken Sie danach auf "Vertrauliche Daten erhalten".',
         'request secret stored': 'Vertrauliche Daten gespeichert',
         'request secret stored desc': 'Die vertraulichen Daten können nun auf der anderen Seite abgerufen werden.',
         'reveal!': 'Vertrauliche Daten anzeigen',
