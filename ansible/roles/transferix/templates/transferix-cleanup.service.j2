@@ -4,4 +4,4 @@ Description=Remove expired transferix secrets
 [Service]
 Type=oneshot
 User={{ transferix_user }}
-ExecStart=/usr/bin/find {{ transferix_data_path }} -mindepth 1 -mtime +{{ transferix_retention_days }} ! -name request_info/ -delete
+ExecStart=/usr/bin/find {{ transferix_data_path }} -mindepth 1 -mtime +{{ transferix_retention_days }} ! -name request_info/ ! -name api_tokens -delete
