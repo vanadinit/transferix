@@ -1,6 +1,6 @@
 from argparse import ArgumentParser
 
-from transferix.keys import generate_api_token, delete_api_token, list_api_tokens
+from transferix.api_tokens import generate_api_token, delete_api_token, list_api_tokens
 
 
 def api_token():
@@ -16,7 +16,7 @@ def api_token():
     ))
 
     parser_delete = subparsers.add_parser('delete', help='Delete an API token')
-    parser_delete.add_argument('name', help='Token identifier')
+    parser_delete.add_argument('name', help='Token ID')
     parser_delete.set_defaults(func=lambda args: delete_api_token(name=args.name))
 
     parser_list = subparsers.add_parser('list', help='List all API tokens')

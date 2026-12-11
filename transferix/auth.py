@@ -7,7 +7,7 @@ from typing import Callable
 from flask import request, g
 
 from .exceptions import TransferixException
-from .keys import load_api_tokens, hash_token
+from .api_tokens import hash_token, load_api_tokens
 from .main import app
 
 AUTH_METHOD = getenv('TRANSFERIX_AUTH_METHOD', None)
