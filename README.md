@@ -81,7 +81,7 @@ API requests use the `token` method.
 ### `token`
 
 To authenticate via token use the `Authorization` header with `Bearer TOKEN` as value.
-Tokens are managed via the `transferix_api_token` command (create/delete). The tokens
+Tokens are managed via the `transferix_api_token` command (create/delete/list). The tokens
 are hashed with sha512 and stored in `$TRANSFERIX_DATA/api_tokens`. You can also specify
 a validity time range for a token (in days).
 

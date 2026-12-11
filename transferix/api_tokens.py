@@ -24,7 +24,7 @@ def _read_tokens() -> set:
 
 def _write_tokens(tokens: set):
     with open(API_TOKEN_FILE, 'w') as fp:
-        fp.write('\n'.join(tokens))
+        fp.write('\n'.join(tokens) + '\n')
     chmod(API_TOKEN_FILE, 0o600)
 
 
@@ -33,13 +33,14 @@ def load_api_tokens() -> dict:
     api_tokens = {}
 
     saved_tokens = _read_tokens()
+    updated_tokens = set()
     for saved_token in saved_tokens:
         token, name, expiry = saved_token.split(DELIMITER)
         if int(expiry) and int(time()) > int(expiry):
-            saved_tokens.remove(saved_token)
             update = True
         else:
             api_tokens[token] = name
+            updated_tokens.add(token)
 
     if update:
         _write_tokens(saved_tokens)
