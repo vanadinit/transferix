@@ -6,6 +6,11 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## next (unpublished yet)
 ...
 
+## 4.1.1 - 2026-12-14
+
+### Added
+- Caching for /static/
+
 ## 4.1.0 - 2026-12-14
 
 ### Added
