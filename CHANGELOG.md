@@ -4,8 +4,22 @@ All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## next (unpublished yet)
-- Optional API endpoints
-- Security hardening
+...
+
+## 4.1.0 - 2026-12-14
+
+### Added
+- Optional API endpoints (`$TRANSFERIX_ENABLE_API`)
+- Optional Authentication: remote-user, oidc, token (`$TRANSFERIX_AUTH_METHOD`)
+- CLI for managing auth tokens
+- Jinja2 templating
+- Ansible role
+- Tests
+
+### Changed
+- Restructured repo
+- Refactored requests feature
+- Security hardening (`$TRANSFERIX_SECRET_KEY`)
 
 ## 4.0.0 - 2026-06-18
 
