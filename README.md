@@ -218,4 +218,3 @@ $ curl -sS -X POST https://transferix.example/api/request/ready \
 
 Returns `200` with `status` set to `waiting` or `ready`. Once `ready`, fetch the
 secret with `POST /api/reveal`, passing `sid`, `key` and `token`.
-                                        |
