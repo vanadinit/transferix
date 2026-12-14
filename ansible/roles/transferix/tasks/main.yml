@@ -1,6 +1,11 @@
 ---
-- import_tasks: install.yml
-- import_tasks: config.yml
-- import_tasks: service.yml
-- import_tasks: nginx.yml
-- import_tasks: fail2ban.yml
+- name: Basic installation
+  ansible.builtin.import_tasks: install.yml
+- name: Configuration
+  ansible.builtin.import_tasks: config.yml
+- name: Systemd services
+  ansible.builtin.import_tasks: service.yml
+- name: Nginx
+  ansible.builtin.import_tasks: nginx.yml
+- name: Fail2ban
+  ansible.builtin.import_tasks: fail2ban.yml

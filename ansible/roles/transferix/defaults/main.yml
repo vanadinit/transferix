@@ -30,7 +30,7 @@ transferix_auth_method: ~     # 'remote-user' | 'oidc' | ~ (no authentication)
 transferix_oidc_client_secrets: ~
 
 # Generated from other variables
-transferix_pip_extras: >- 
+transferix_pip_extras: >-
   {{
     (['qr'] if transferix_enable_qr else [])
     + (['auth-oidc'] if transferix_auth_method == 'oidc' else [])
