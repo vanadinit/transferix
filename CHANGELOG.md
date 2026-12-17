@@ -6,7 +6,13 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## next (unpublished yet)
 ...
 
-## 4.1.2 - 2026-12-14
+
+## 4.1.3 - 2026-12-17
+
+### Fixed
+- Version Pinning
+
+## 4.1.2 - 2026-12-17
 
 ### Fixed
 - Description for file upload
