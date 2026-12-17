@@ -1,7 +1,11 @@
 {% extends "base.html" %}
 {% block body %}
 <h1>{{ _('share new secret') }}</h1>
+{% if form_type == 'file' %}
+<p>{{ _('welcome file') }}</p>
+{% else %}
 <p>{{ _('welcome desc') }}</p>
+{% endif %}
 <p>
     {{ _('welcome alternative') }}
     <a href="{{ request_path }}">
