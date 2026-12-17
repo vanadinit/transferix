@@ -62,4 +62,11 @@ server {
         return 204;
 {% endif %}
     }
+
+    location = /robots.txt {
+        default_type text/plain;
+        add_header Cache-Control "public, max-age=86400";
+        add_header X-Content-Type-Options nosniff always;
+        return 200 "User-agent: *\nDisallow: /\n";
+    }
 }
