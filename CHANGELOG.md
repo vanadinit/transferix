@@ -6,6 +6,13 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## next (unpublished yet)
 ...
 
+## 4.1.2 - 2026-12-14
+
+### Fixed
+- Description for file upload
+- Removed requirements.txt; duplicates pyproject.toml
+- Pin dependencies to major versions
+
 ## 4.1.1 - 2026-12-14
 
 ### Added

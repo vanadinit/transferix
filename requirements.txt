@@ -1,4 +1,0 @@
-Flask
-pynacl
-markupsafe
-werkzeug

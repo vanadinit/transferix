@@ -4,19 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "transferix"
-version = "4.1.1"
+version = "4.1.2"
 requires-python = ">=3.10"
 dependencies = [
-    "Flask",
-    "markupsafe",
-    "pynacl",
-    "werkzeug",
+    "Flask~=3",
+    "markupsafe~=3",
+    "pynacl~=1",
+    "werkzeug~=3",
 ]
 
 [project.optional-dependencies]
-tests = ["flake8", "pytest"]
-qr = ["qrcode"]
-auth-oidc = ['flask-oidc']
+tests = ["flake8~=7", "pytest~=9"]
+qr = ["qrcode~=8"]
+auth-oidc = ['flask-oidc~=2']
 
 [project.scripts]
 transferix_api_token = "transferix.cli:api_token"
