@@ -22,7 +22,15 @@
     force: true
   notify: Restart transferix
 
-- name: Prepare virtual environment and install transferix
+- name: Prepare virtual environment and install pinned requirements
+  ansible.builtin.pip:
+    requirements: "{{ transferix_requirements_file }}"
+    virtualenv: "{{ transferix_install_path }}/venv"
+    virtualenv_command: /usr/bin/python3 -m venv
+  when: transferix_requirements_file | length > 0
+  notify: Restart transferix
+
+- name: Install transferix
   ansible.builtin.pip:
     chdir: "{{ transferix_install_path }}/src"
     virtualenv: "{{ transferix_install_path }}/venv"
