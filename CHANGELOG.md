@@ -5,8 +5,12 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## next (unpublished yet)
 
+
+## 4.2.0 - 2026-12-17
+
 ### Added
 - Ansible role: Option for fixed requirements.txt with version pinning
+- Robots.txt and headers
 
 ## 4.1.3 - 2026-12-17
 
